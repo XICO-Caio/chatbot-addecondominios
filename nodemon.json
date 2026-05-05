@@ -1,0 +1,19 @@
+{
+  "watch": [
+    "src/",
+    "public/",
+    "index.js",
+    "conversation-flow.json"
+  ],
+  "ext": "js,html,css,json",
+  "ignore": [
+    "tests/",
+    "coverage/",
+    "node_modules/",
+    "legacy/"
+  ],
+  "env": {
+    "NODE_ENV": "development"
+  },
+  "delay": 500
+}

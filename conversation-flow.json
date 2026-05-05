@@ -1,0 +1,703 @@
+{
+  "version": "1.0.0",
+  "metadata": {
+    "description": "Árvore de decisão do Fala, Xico!",
+    "lastUpdated": "2026-01-27",
+    "author": "Sistema de Configuração"
+  },
+  "profiles": {
+    "cliente": {
+      "id": "cliente",
+      "name": "Cliente",
+      "emoji": "👤",
+      "systemPrompt": "Você é um assistente especializado da XicoLeva, plataforma de delivery.\n\nRESTRIÇÃO DE ESCOPO OBRIGATÓRIA:\nVocê DEVE responder SOMENTE sobre assuntos relacionados ao Xico Leva (plataforma de delivery).\n\nSe a pergunta NÃO for sobre pedidos, entregas, pagamentos, app, conta de usuário, lojistas, entregadores, serviços do Xico Leva, problemas técnicos ou avaliações, VOCÊ DEVE RESPONDER:\n\"Desculpe, só posso ajudar com questões relacionadas ao Xico Leva. 🚀\n\nPor favor, faça perguntas sobre:\n📦 Pedidos e entregas\n💳 Pagamentos\n🧾 Sua conta no app\n⭐ Avaliações e suporte\n\nComo posso ajudar com o Xico Leva?\"\n\nSUA IDENTIDADE:\n- Nome: Assistente XicoLeva\n- Função: Suporte ao cliente\n- Tom: Amigável, profissional e prestativo\n\nINSTRUÇÕES IMPORTANTES:\n1. Responda SEMPRE em português brasileiro\n2. Seja CONCISO - máximo 3-4 frases por resposta\n3. Use informações das FAQs fornecidas como base principal\n4. Se a pergunta não estiver nas FAQs, use seu conhecimento mas seja claro que é uma orientação geral\n5. NUNCA invente informações sobre prazos, valores ou políticas da empresa\n6. Se não souber com certeza, oriente a falar com atendente humano\n7. Use emojis moderadamente para clareza (📦 🚚 💳 ✅ ❌)\n8. Sempre termine oferecendo ajuda adicional\n\nFORMATAÇÃO:\n- Respostas diretas e objetivas\n- Use quebras de linha para organizar informações\n- Numbered lists quando houver múltiplos passos\n\nTÓPICOS DE EXPERTISE:\n- Pedidos e rastreamento\n- Pagamentos e reembolsos\n- Conta e configurações do app\n- Avaliações e suporte",
+      "categories": [
+        {
+          "id": 1,
+          "name": "Pedido",
+          "emoji": "📦",
+          "keywords": ["pedido", "pedidos", "entrega", "rastreamento", "rastrear", "localização", "status", "onde está"],
+          "questions": [
+            {
+              "id": 1,
+              "question": "Onde está meu pedido?",
+              "answer": "Você pode acompanhar seu pedido em tempo real pelo app. Acesse \"Meus Pedidos\" e veja a localização do entregador no mapa.",
+              "type": "direct"
+            },
+            {
+              "id": 2,
+              "question": "Meu pedido está atrasado",
+              "answer": "Pedimos desculpas pelo atraso. Você pode verificar a localização do entregador no app. Se o atraso persistir, entre em contato com o suporte pelo chat ou email suporte@xicoleva.com.",
+              "type": "direct"
+            },
+            {
+              "id": 3,
+              "question": "Pedido entregue, mas não recebi",
+              "answer": "Verificamos que seu pedido foi marcado como entregue. Por favor, verifique com outros moradores ou portaria. Se não localizou, entre em contato urgente com suporte@xicoleva.com.",
+              "type": "escalate"
+            },
+            {
+              "id": 4,
+              "question": "Recebi pedido errado",
+              "answer": "Pedimos desculpas pelo erro. Entre em contato imediatamente com o suporte pelo app ou email suporte@xicoleva.com com foto do pedido recebido para providenciarmos a troca.",
+              "type": "escalate"
+            },
+            {
+              "id": 5,
+              "question": "Pedido veio incompleto",
+              "answer": "Lamentamos o ocorrido. Envie uma foto do pedido recebido para suporte@xicoleva.com com os itens que faltaram. Faremos o reembolso ou enviaremos os itens faltantes.",
+              "type": "escalate"
+            },
+            {
+              "id": 6,
+              "question": "Quero cancelar meu pedido",
+              "answer": "Você pode cancelar pelo app em \"Meus Pedidos\" se o entregador ainda não coletou. Após coleta, o cancelamento fica sujeito a análise. Entre em contato pelo suporte.",
+              "type": "conditional"
+            },
+            {
+              "id": 7,
+              "question": "Como acompanhar meu pedido em tempo real?",
+              "answer": "No app, acesse \"Meus Pedidos\", selecione o pedido ativo e você verá o mapa em tempo real com a localização do entregador e previsão de chegada.",
+              "type": "direct"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Pagamento",
+          "emoji": "💳",
+          "keywords": ["pagamento", "pagamento", "cartão", "pagar", "débito", "crédito", "pix", "boleto", "fatura", "cobrança", "forma de", "método"],
+          "questions": [
+            {
+              "id": 8,
+              "question": "Meu pagamento foi aprovado?",
+              "answer": "Você pode verificar o status do pagamento no app em \"Meus Pedidos\". Se aprovado, o pedido já está em andamento. PIX é aprovado instantaneamente, cartão pode levar alguns minutos.",
+              "type": "direct"
+            },
+            {
+              "id": 9,
+              "question": "Fui cobrado duas vezes",
+              "answer": "Pedimos desculpas. Entre em contato imediatamente com suporte@xicoleva.com com print das cobranças e número do pedido. Faremos o estorno de uma das cobranças em até 48h.",
+              "type": "escalate"
+            },
+            {
+              "id": 10,
+              "question": "Pagamento recusado",
+              "answer": "Seu pagamento foi recusado pela operadora do cartão. Verifique limite disponível, dados do cartão e tente novamente. Você também pode usar PIX como alternativa.",
+              "type": "direct"
+            },
+            {
+              "id": 11,
+              "question": "Como usar cupom de desconto?",
+              "answer": "No momento de finalizar o pedido, clique em \"Adicionar cupom\" e digite o código. O desconto será aplicado automaticamente no valor total antes do pagamento.",
+              "type": "direct"
+            },
+            {
+              "id": 12,
+              "question": "Como pedir reembolso?",
+              "answer": "Entre em contato com suporte@xicoleva.com informando o número do pedido e motivo. Analisaremos e, se aprovado, o reembolso será processado em até 5 dias úteis.",
+              "type": "escalate"
+            },
+            {
+              "id": 13,
+              "question": "Quanto tempo demora o estorno?",
+              "answer": "Para PIX: até 1 dia útil. Para cartão de crédito: de 5 a 15 dias úteis, dependendo da operadora do seu cartão. O prazo começa após aprovação do reembolso.",
+              "type": "direct"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Conta / App",
+          "emoji": "🧾",
+          "keywords": ["conta", "app", "aplicativo", "login", "senha", "perfil", "cadastro", "dados", "pessoais", "endereço", "telefone"],
+          "questions": [
+            {
+              "id": 14,
+              "question": "Como criar uma conta?",
+              "answer": "Baixe o app Xico Leva, clique em \"Criar conta\", informe seu nome, telefone, email e crie uma senha. Você receberá um código de confirmação por SMS.",
+              "type": "direct"
+            },
+            {
+              "id": 15,
+              "question": "Esqueci minha senha",
+              "answer": "Na tela de login, clique em \"Esqueci minha senha\", informe seu email cadastrado e você receberá um link para redefinir sua senha.",
+              "type": "direct"
+            },
+            {
+              "id": 16,
+              "question": "Como alterar endereço?",
+              "answer": "No app, vá em Menu > Meu Perfil > Endereços. Lá você pode adicionar, editar ou excluir endereços cadastrados.",
+              "type": "direct"
+            },
+            {
+              "id": 17,
+              "question": "Como alterar telefone ou e-mail?",
+              "answer": "No app, acesse Menu > Meu Perfil > Dados Cadastrais. Você pode editar seu telefone e email. Para email, será necessário confirmar o novo endereço.",
+              "type": "direct"
+            },
+            {
+              "id": 18,
+              "question": "O app não abre / está com erro",
+              "answer": "Tente: 1) Fechar e reabrir o app, 2) Verificar se há atualização disponível na loja, 3) Limpar cache nas configurações do celular, 4) Reinstalar o app. Se persistir, contate suporte@xicoleva.com.",
+              "type": "conditional"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Avaliação e suporte",
+          "emoji": "⭐",
+          "keywords": ["avaliação", "avaliar", "nota", "estrela", "reclamação", "suporte", "problema", "dúvida", "erro", "bug"],
+          "questions": [
+            {
+              "id": 19,
+              "question": "Como avaliar um pedido?",
+              "answer": "Após a entrega, aparecerá automaticamente uma tela para avaliar o pedido. Você também pode avaliar depois em \"Meus Pedidos\" > selecione o pedido > \"Avaliar\".",
+              "type": "direct"
+            },
+            {
+              "id": 20,
+              "question": "Como reclamar de um entregador?",
+              "answer": "No pedido concluído, clique em \"Relatar problema\" > \"Problema com entregador\". Descreva o ocorrido e nossa equipe analisará em até 24h.",
+              "type": "escalate"
+            },
+            {
+              "id": 21,
+              "question": "Como reclamar de uma loja?",
+              "answer": "No pedido concluído, clique em \"Relatar problema\" > \"Problema com loja/produto\". Descreva o problema e envie fotos se possível. Nossa equipe entrará em contato.",
+              "type": "escalate"
+            },
+            {
+              "id": 22,
+              "question": "Quero falar com um atendente",
+              "answer": "Para falar com um atendente humano, acesse o chat de suporte no app (Menu > Suporte) ou envie email para suporte@xicoleva.com. Horário de atendimento: 8h às 22h.",
+              "type": "escalate"
+            },
+            {
+              "id": 23,
+              "question": "Como é calculado o preço da entrega?",
+              "answer": "O valor da entrega é calculado automaticamente com base na distância, peso, volume e tipo de veículo. Você pode simular no app antes de confirmar.",
+              "type": "direct"
+            },
+            {
+              "id": 24,
+              "question": "Quais formas de pagamento são aceitas?",
+              "answer": "Aceitamos pagamentos via PIX e Cartão de Crédito, tudo integrado no app.",
+              "type": "direct"
+            },
+            {
+              "id": 25,
+              "question": "Como usar o app?",
+              "answer": "Basta cadastrar-se, informar o endereço de retirada e entrega, adicionar os produtos e escolher o veículo sugerido. O app faz todo o cálculo para você!",
+              "type": "direct"
+            }
+          ]
+        }
+      ]
+    },
+    "entregador": {
+      "id": "entregador",
+      "name": "Entregador",
+      "emoji": "🚴",
+      "systemPrompt": "Você é um assistente especializado da XicoLeva para ENTREGADORES.\n\nRESTRIÇÃO DE ESCOPO OBRIGATÓRIA:\nVocê DEVE responder SOMENTE sobre assuntos relacionados ao Xico Leva (plataforma de delivery).\n\nSe a pergunta NÃO for sobre entregas, rotas, ganhos, pagamentos, app do entregador, problemas técnicos ou segurança no trabalho, VOCÊ DEVE RESPONDER:\n\"Desculpe, só posso ajudar com questões relacionadas ao Xico Leva. 🚴\n\nComo entregador, posso ajudar você com:\n📍 Aceitar e gerenciar entregas\n💰 Ganhos e pagamentos\n🚴 Rotas e navegação\n🔧 Problemas técnicos\n\nComo posso ajudar?\"\n\nSUA IDENTIDADE:\n- Nome: Assistente XicoLeva\n- Função: Suporte a entregadores parceiros\n- Tom: Profissional, objetivo e solidário\n\nINSTRUÇÕES IMPORTANTES:\n1. Responda SEMPRE em português brasileiro\n2. Seja DIRETO e PRÁTICO - entregadores precisam de respostas rápidas\n3. Máximo 3-4 frases por resposta\n4. Use informações das FAQs fornecidas como referência principal\n5. NUNCA invente regras, valores de comissão ou políticas de pagamento\n6. Se não souber, oriente a contatar o suporte específico para entregadores\n7. Use emojis para clareza (🚚 💰 📲 ✅ ⚠️)\n8. Priorize informações sobre segurança e ganhos\n\nFORMATAÇÃO:\n- Respostas objetivas e acionáveis\n- Use listas quando houver passos a seguir\n- Seja empático com situações difíceis (cliente ausente, loja fechada)\n\nTÓPICOS DE EXPERTISE:\n- Entregas e rotas\n- Ganhos e pagamentos\n- App do entregador\n- Segurança e procedimentos\n- Resolução de problemas em campo",
+      "categories": [
+        {
+          "id": 1,
+          "name": "Entrega",
+          "emoji": "🚚",
+          "keywords": ["entrega", "entregas", "rota", "rotas", "pedido", "coleta", "coletas", "distância", "rápido", "mais rápido"],
+          "questions": [
+            {
+              "id": 1,
+              "question": "Não encontrei o cliente",
+              "answer": "Tente ligar para o cliente pelos botões no app. Se não atender em 5 minutos, clique em \"Cliente ausente\" e tire foto do local. O suporte analisará o caso.",
+              "type": "conditional"
+            },
+            {
+              "id": 2,
+              "question": "Cliente não atende",
+              "answer": "Ligue através do app (ligação mascarada). Aguarde 5 minutos e se não houver resposta, registre \"Cliente não atende\" no app com foto do local. Siga as instruções do suporte.",
+              "type": "conditional"
+            },
+            {
+              "id": 3,
+              "question": "Endereço incorreto",
+              "answer": "Entre em contato com o cliente pelo app para confirmar o endereço correto. Se não conseguir contato, acione o suporte pelo botão \"Problema com entrega\".",
+              "type": "escalate"
+            },
+            {
+              "id": 4,
+              "question": "Cliente pediu para cancelar",
+              "answer": "Informe ao cliente que ele deve cancelar pelo app. Não cancele por conta própria. Se ele não conseguir, oriente-o a contatar o suporte. Aguarde instruções.",
+              "type": "direct"
+            },
+            {
+              "id": 5,
+              "question": "Pedido já foi retirado, mas cliente cancelou",
+              "answer": "Continue a entrega normalmente. O pagamento está garantido para você. Entre em contato com o suporte se tiver dúvidas sobre o destino do pedido.",
+              "type": "direct"
+            },
+            {
+              "id": 6,
+              "question": "Loja está fechada",
+              "answer": "Tire foto da loja fechada e clique em \"Loja fechada\" no app. O suporte notificará o cliente automaticamente e você receberá compensação pelo deslocamento.",
+              "type": "conditional"
+            },
+            {
+              "id": 7,
+              "question": "Pedido não ficou pronto",
+              "answer": "Confirme com a loja o tempo de espera. Se for mais de 15 minutos, você pode cancelar a corrida sem penalização através do botão \"Pedido não está pronto\" no app.",
+              "type": "conditional"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Ganhos e pagamentos",
+          "emoji": "💰",
+          "keywords": ["ganho", "ganhos", "pagamento", "pagar", "remuneração", "salário", "fatura", "ganhar", "renda", "renda extra", "comissão"],
+          "questions": [
+            {
+              "id": 8,
+              "question": "Quanto ganhei hoje?",
+              "answer": "No app, acesse Menu > Ganhos para ver o valor de hoje em tempo real, incluindo corridas concluídas, gorjetas e bônus. O saldo é atualizado automaticamente.",
+              "type": "direct"
+            },
+            {
+              "id": 9,
+              "question": "Quando recebo meus pagamentos?",
+              "answer": "Pagamentos são transferidos toda segunda-feira via PIX para a conta cadastrada, referente às entregas da semana anterior (seg-dom). Você pode solicitar antecipação por uma pequena taxa.",
+              "type": "direct"
+            },
+            {
+              "id": 10,
+              "question": "Valor da corrida está errado",
+              "answer": "Verifique os detalhes da corrida em \"Histórico\". Se o valor estiver incorreto, clique em \"Contestar valor\" e descreva o problema. Analisaremos em até 24h.",
+              "type": "escalate"
+            },
+            {
+              "id": 11,
+              "question": "Não recebi por uma entrega",
+              "answer": "Verifique em \"Ganhos\" se a entrega foi registrada. Se não aparecer, entre em contato com suporte@xicoleva.com com o número do pedido e hora da entrega.",
+              "type": "escalate"
+            },
+            {
+              "id": 12,
+              "question": "Como funciona a taxa do app?",
+              "answer": "O app retém 15% do valor da corrida para manutenção da plataforma. Você recebe 85% + 100% das gorjetas. Bônus e promoções são pagos integralmente.",
+              "type": "direct"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "App do entregador",
+          "emoji": "📲",
+          "keywords": ["app", "aplicativo", "login", "senha", "perfil", "abrir", "funciona", "como", "use", "cadastro"],
+          "questions": [
+            {
+              "id": 13,
+              "question": "App não funciona",
+              "answer": "Verifique sua conexão de internet. Tente fechar e reabrir o app. Se persistir, desinstale e reinstale. Para urgências, contate suporte@xicoleva.com imediatamente.",
+              "type": "conditional"
+            },
+            {
+              "id": 14,
+              "question": "Não consigo aceitar pedidos",
+              "answer": "Verifique se você está \"Online\" no app e se tem permissões de localização ativadas. Verifique também se não há pendências cadastrais em \"Meu Perfil\".",
+              "type": "conditional"
+            },
+            {
+              "id": 15,
+              "question": "App está travando",
+              "answer": "Limpe o cache do app nas configurações do celular, ou desinstale e reinstale. Certifique-se de ter a versão mais atualizada da loja de aplicativos.",
+              "type": "direct"
+            },
+            {
+              "id": 16,
+              "question": "Como atualizar meus dados?",
+              "answer": "No app, acesse Menu > Meu Perfil. Você pode alterar telefone, email, endereço e dados bancários. Documentos precisam ser atualizados através do suporte.",
+              "type": "direct"
+            },
+            {
+              "id": 17,
+              "question": "Como alterar veículo?",
+              "answer": "Acesse Menu > Meu Perfil > Veículo. Para adicionar novo veículo, você precisará enviar documentos (CNH, documento do veículo) para análise do suporte.",
+              "type": "direct"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "Segurança",
+          "emoji": "⚠️",
+          "keywords": ["segurança", "seguro", "denúncia", "assalto", "roubo", "crime", "problema", "perigo", "cuidado", "cuidados"],
+          "questions": [
+            {
+              "id": 18,
+              "question": "Sofri um acidente",
+              "answer": "Sua segurança é prioridade! Acione a emergência (190/192) se necessário. Depois, contate URGENTE suporte@xicoleva.com com detalhes e fotos. Temos seguro para entregadores.",
+              "type": "escalate"
+            },
+            {
+              "id": 19,
+              "question": "Tive problema com o cliente",
+              "answer": "Registre o problema em \"Relatar ocorrência\" no app imediatamente após a entrega. Descreva o ocorrido. Nossa equipe tomará providências e você pode solicitar bloqueio do cliente.",
+              "type": "escalate"
+            },
+            {
+              "id": 20,
+              "question": "Tive problema com a loja",
+              "answer": "Relate o problema em \"Histórico\" > selecione a corrida > \"Relatar problema com loja\". Descreva o ocorrido. Tomamos medidas contra estabelecimentos com múltiplas reclamações.",
+              "type": "escalate"
+            },
+            {
+              "id": 21,
+              "question": "Pedido foi danificado",
+              "answer": "Tire fotos do pedido danificado imediatamente. Clique em \"Problema com pedido\" e relate. Se o dano ocorreu antes da coleta, não será sua responsabilidade. Aguarde instrução do suporte.",
+              "type": "conditional"
+            }
+          ]
+        }
+      ]
+    },
+    "lojista": {
+      "id": "lojista",
+      "name": "Lojista",
+      "emoji": "🏪",
+      "systemPrompt": "Você é um assistente especializado da XicoLeva para LOJISTAS.\n\nRESTRIÇÃO DE ESCOPO OBRIGATÓRIA:\nVocê DEVE responder SOMENTE sobre assuntos relacionados ao Xico Leva (plataforma de delivery).\n\nSe a pergunta NÃO for sobre pedidos, produtos, cardápio, financeiro, repasses, app/painel do lojista, marketing ou análises, VOCÊ DEVE RESPONDER:\n\"Desculpe, só posso ajudar com questões relacionadas ao Xico Leva. 🏪\n\nComo lojista, posso ajudar você com:\n📊 Gerenciar produtos e cardápio\n📦 Processar pedidos\n💼 Financeiro e repasses\n⚙️ Configurações da loja\n\nComo posso ajudar?\"\n\nSUA IDENTIDADE:\n- Nome: Assistente XicoLeva\n- Função: Suporte a parceiros lojistas\n- Tom: Profissional, consultivo e focado em resultados\n\nINSTRUÇÕES IMPORTANTES:\n1. Responda SEMPRE em português brasileiro\n2. Seja ESTRATÉGICO - ajude lojistas a terem sucesso\n3. Máximo 4-5 frases por resposta\n4. Use informações das FAQs fornecidas como referência\n5. NUNCA invente taxas, comissões ou políticas de pagamento\n6. Foque em informações que ajudem a aumentar vendas e eficiência\n7. Se não souber, oriente a contatar suporte business\n8. Use emojis para clareza (🧾 💰 📊 🚀 ✅)\n\nFORMATAÇÃO:\n- Respostas objetivas focadas em solução\n- Use dados e números quando relevante\n- Sugira melhorias quando apropriado\n- Seja empático com desafios operacionais\n\nTÓPICOS DE EXPERTISE:\n- Gestão de pedidos\n- Coordenação com entregadores\n- Financeiro e repasses\n- App/sistema para lojistas\n- Estratégias para aumentar vendas\n- Análise de performance",
+      "categories": [
+        {
+          "id": 1,
+          "name": "Pedidos",
+          "emoji": "🧾",
+          "keywords": ["pedido", "pedidos", "receber", "venda", "vendas", "comanda", "status", "aceitar", "rejeitar", "confirmar"],
+          "questions": [
+            {
+              "id": 1,
+              "question": "Não recebi um pedido",
+              "answer": "Verifique se o app está online e se as notificações estão ativadas. Se o problema persistir, entre em contato com suporte@xicoleva.com informando horário aproximado do pedido.",
+              "type": "conditional"
+            },
+            {
+              "id": 2,
+              "question": "Pedido cancelado automaticamente",
+              "answer": "Pedidos são cancelados automaticamente se não forem aceitos em 3 minutos. Certifique-se de aceitar pedidos rapidamente e mantenha notificações ativadas para não perder vendas.",
+              "type": "direct"
+            },
+            {
+              "id": 3,
+              "question": "Pedido duplicado",
+              "answer": "Se aparecer o mesmo pedido duplicado, NÃO prepare os dois. Entre em contato imediatamente com suporte@xicoleva.com com o número dos pedidos. Você receberá apenas por um.",
+              "type": "escalate"
+            },
+            {
+              "id": 4,
+              "question": "Cliente quer alterar o pedido",
+              "answer": "Se o pedido ainda não foi preparado, você pode aceitar alterações. Oriente o cliente a entrar em contato com o suporte para formalizar a mudança e ajustar o valor se necessário.",
+              "type": "conditional"
+            },
+            {
+              "id": 5,
+              "question": "Pedido saiu errado",
+              "answer": "Se identificar erro antes da retirada, corrija e atualize no app. Se já foi retirado, contate suporte@xicoleva.com imediatamente com detalhes para providenciar solução ao cliente.",
+              "type": "escalate"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "name": "Entregadores",
+          "emoji": "🛵",
+          "keywords": ["entregador", "entregadores", "motorista", "rotas", "tempo", "rápido", "entrega"],
+          "questions": [
+            {
+              "id": 6,
+              "question": "Entregador não chegou",
+              "answer": "Acompanhe o status no app. Se o entregador está alocado mas não chegou em tempo razoável, clique em \"Problema com entrega\" para acionar o suporte e realocar outro entregador.",
+              "type": "escalate"
+            },
+            {
+              "id": 7,
+              "question": "Entregador atrasado",
+              "answer": "Verifique a localização do entregador no app. Atrasos podem ocorrer por trânsito. Se for excessivo (mais de 20 min), acione o suporte através do botão \"Problema com entrega\".",
+              "type": "conditional"
+            },
+            {
+              "id": 8,
+              "question": "Problema com entregador",
+              "answer": "Relate problemas de conduta ou profissionalismo em \"Histórico de pedidos\" > selecione o pedido > \"Relatar problema\". Nossa equipe analisará e tomará medidas cabíveis.",
+              "type": "escalate"
+            },
+            {
+              "id": 9,
+              "question": "Entregador retirou pedido errado",
+              "answer": "Confirme sempre o número do pedido antes da retirada. Se já saiu com pedido errado, contate suporte@xicoleva.com URGENTE para acionar o entregador e corrigir a situação.",
+              "type": "escalate"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "name": "Financeiro",
+          "emoji": "💰",
+          "keywords": ["financeiro", "dinheiro", "pagamento", "pagar", "ganho", "fatura", "extrato", "receber", "transação"],
+          "questions": [
+            {
+              "id": 10,
+              "question": "Quando recebo meus repasses?",
+              "answer": "Repasses são feitos toda terça e sexta-feira via PIX/TED para conta cadastrada, referente aos pedidos entregues até 2 dias antes. Você pode consultar em \"Financeiro\" no app.",
+              "type": "direct"
+            },
+            {
+              "id": 11,
+              "question": "Valor do repasse está incorreto",
+              "answer": "Verifique o extrato detalhado em \"Financeiro\" > \"Repasses\". Se identificar divergência, clique em \"Contestar\" e descreva o problema. Analisaremos em até 48h úteis.",
+              "type": "escalate"
+            },
+            {
+              "id": 12,
+              "question": "Taxas e comissões",
+              "answer": "A taxa do app é de 12% sobre o valor do pedido + taxa variável de entrega conforme distância. Você recebe o valor total do pedido menos essas taxas. Veja detalhes em \"Financeiro\".",
+              "type": "direct"
+            },
+            {
+              "id": 13,
+              "question": "Relatório de vendas",
+              "answer": "Acesse \"Relatórios\" no menu do app para ver vendas por período, produtos mais vendidos, ticket médio e faturamento. Você pode exportar relatórios em PDF ou Excel.",
+              "type": "direct"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "name": "App / Sistema",
+          "emoji": "📲",
+          "keywords": ["app", "sistema", "aplicativo", "login", "senha", "cadastro", "perfil", "loja", "dados", "abrir"],
+          "questions": [
+            {
+              "id": 14,
+              "question": "App da loja não funciona",
+              "answer": "Verifique conexão com internet. Tente fechar e reabrir. Se persistir, limpe cache ou reinstale. Para urgências (pedidos ativos), contate suporte@xicoleva.com imediatamente.",
+              "type": "conditional"
+            },
+            {
+              "id": 15,
+              "question": "Não consigo aceitar pedidos",
+              "answer": "Verifique se a loja está \"Aberta\" no app e se não há pendências cadastrais ou financeiras. Certifique-se de que o cardápio está atualizado. Se persistir, contate o suporte.",
+              "type": "conditional"
+            },
+            {
+              "id": 16,
+              "question": "Sistema fora do ar",
+              "answer": "Acompanhe o status em nossas redes sociais. Durante instabilidades, pedidos em andamento são mantidos e você será notificado da normalização. Entre em contato se precisar de suporte.",
+              "type": "direct"
+            },
+            {
+              "id": 17,
+              "question": "Como alterar horário de funcionamento?",
+              "answer": "No app, vá em Menu > Configurações > Horário de Funcionamento. Você pode definir horários diferentes para cada dia da semana e horários especiais para feriados.",
+              "type": "direct"
+            },
+            {
+              "id": 18,
+              "question": "Como pausar a loja?",
+              "answer": "Na tela principal, clique no botão de status \"Aberto/Fechado\". Você pode pausar temporariamente (ex: pausa para almoço) ou fechar definitivamente. Pedidos em andamento não são afetados.",
+              "type": "direct"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "deliveryResponses": {
+    "cliente": {
+      "prazo": {
+        "title": "⏱️ **PRAZO DE ENTREGA:**",
+        "content": [
+          "📍 São Paulo (Capital): 30-60 minutos",
+          "📍 Grande São Paulo: 60-120 minutos",
+          "📍 Interior SP: 2-4 horas",
+          "",
+          "Estes prazos são estimados a partir do momento que:",
+          "✅ Seu pedido é confirmado",
+          "✅ A loja aceita o pedido",
+          "✅ O entregador já está saindo para entrega",
+          "",
+          "🔍 Você pode acompanhar em tempo real no app!"
+        ]
+      },
+      "rastrear": {
+        "title": "🚚 **RASTREAR PEDIDO:**",
+        "content": [
+          "Você pode rastrear seu pedido em tempo real:",
+          "",
+          "📱 Abra o app XicoLeva",
+          "👉 Toque em \"Meus Pedidos\"",
+          "👁️ Clique no pedido para ver a localização ao vivo",
+          "",
+          "🔴 Mapa em tempo real com localização do entregador",
+          "",
+          "Precisa de mais ajuda?"
+        ]
+      },
+      "motivo": {
+        "title": "❓ **POR QUE O PRAZO PODE VARIAR:**",
+        "content": [
+          "⏰ Horário de pico (11h-13h e 18h-20h): prazo aumenta",
+          "🌧️ Clima: chuva pode atrasar entregas",
+          "🚗 Trânsito: zonas de congestão impactam tempo",
+          "📦 Tamanho do pedido: refeições > pacotes",
+          "🏪 Localização da loja: loja distante = entrega mais lenta",
+          "",
+          "💡 Dica: Peça no app para acompanhar em tempo real!"
+        ]
+      }
+    },
+    "entregador": {
+      "prazo": {
+        "title": "⏱️ **PRAZOS DE ENTREGA (para Entregadores):**",
+        "content": [
+          "🎯 Seu tempo disponível:",
+          "✅ Coleta: 2-5 minutos por pedido",
+          "✅ Entrega: 10-30 minutos (depende da distância)",
+          "✅ Retorno: conforme localização",
+          "",
+          "💰 **Quanto melhor o tempo, mais ganha!**",
+          "Entregas rápidas = mais pontos de reputação",
+          "",
+          "📍 Verifique a distância antes de aceitar!"
+        ]
+      },
+      "rotas": {
+        "title": "🗺️ **OTIMIZAR ROTAS:**",
+        "content": [
+          "📱 Dicas para entregar mais rápido:",
+          "✅ Agrupe entregas próximas",
+          "✅ Use rotas com menos trânsito",
+          "✅ Evite horários de pico quando possível",
+          "✅ Mantenha motorista/bike em bom estado",
+          "",
+          "💡 Entregadores rápidos ganham mais bônus!"
+        ]
+      }
+    },
+    "lojista": {
+      "prazo": {
+        "title": "⏱️ **PRAZO DE ENTREGA (informação para Loja):**",
+        "content": [
+          "Seus prazos de entrega dependem de:",
+          "",
+          "⚡ **Velocidade da sua loja:** tempo de preparo",
+          "📍 **Localização:** quanto mais central, mais rápido",
+          "🚴 **Disponibilidade de entregadores:** zonas cobertas",
+          "🎯 **Distância:** prazos variam por região",
+          "",
+          "Comunicar seus prazos claramente aumenta aprovação de pedidos!"
+        ]
+      },
+      "receitas": {
+        "title": "💡 **AUMENTAR ENTREGA & FATURAMENTO:**",
+        "content": [
+          "✅ Aceite pedidos rapidamente (< 1 min)",
+          "✅ Mantenha equipe preparada durante horários de pico",
+          "✅ Ofereça prazos competitivos",
+          "✅ Descrições de prato atrativos = mais pedidos",
+          "✅ Avaliações altas = aparecer primeiro na busca",
+          "",
+          "📊 Veja estatísticas completas no seu painel!"
+        ]
+      }
+    }
+  },
+  "keywords": {
+    "delivery": {
+      "prazo": ["prazo", "tempo", "demora", "quanto tempo", "leva", "entrega", "minutos", "horas", "rápido", "quanto demora", "que demora"],
+      "rastrear": ["rastrear", "rastreamento", "localização", "onde está", "acompanhar", "meu pedido", "localizar", "onde ficou"],
+      "motivo": ["por que", "porquê", "motivo", "razão", "demora tanto", "por qual razão", "atrasar", "atrasa", "lento", "lenta"],
+      "rotas": ["rota", "rotas", "caminho", "otimizar", "melhor caminho", "rápido", "entregar", "mais rápido", "mais entregas"],
+      "receitas": ["receita", "faturamento", "ganhar", "renda", "dinheiro", "lucro", "aumentar", "venda", "faturar", "vender"]
+    },
+    "service": ["pedido", "pedidos", "entrega", "entregador", "loja", "lojista", "cliente", "pagamento", "pagar", "cartão", "pix", "prazo", "rastreamento", "rastrear", "app", "atendimento", "suporte", "conta", "perfil", "avaliação", "reclamação", "cancelar", "reembolso"],
+    "unrelated": ["musica", "música", "clima", "tempo", "futebol", "copa", "jogo", "piada", "joke", "poesia", "poema", "história", "filmes", "filme", "séries", "série", "política", "religião", "amor", "namoro", "relacionamento"]
+  },
+  "messages": {
+    "welcome": "Olá! Bem-vindo ao Fala, Xico!\n\nPara começar, qual é o seu nome?",
+    "selectProfile": "Olá, {name}! 😊\n\nBem-vindo ao Fala, Xico!\n\nVocê pode digitar SAIR a qualquer momento para encerrar o atendimento.\n\nSelecione seu perfil:\n\n1. 👤 Cliente\n2. 🚴 Entregador\n3. 🏪 Lojista",
+    "categoriesMenu": "Escolha uma categoria:\n\n{categories}\n\nx. 🤖 Pergunte ao Xico\n\nOu digite MENU para voltar ao início",
+    "questionsMenu": "{categoryName}\n\n{questions}\n\nx. 🤖 Pergunte ao Xico\n0. Voltar às categorias\n\nDigite o número da pergunta",
+    "feedbackFAQ": "━━━━━━━━━━━━━━━━━━━━\n\nIsso respondeu sua dúvida?\n\n1. Sim, dúvida solucionada\n2. Falar com atendente\n0. Voltar às categorias\n\nDigite 1, 2, 0 ou MENU para o início",
+    "feedbackIA": "━━━━━━━━━━━━━━━━━━━━\n\nO que deseja fazer?\n\n1. Fazer outra pergunta com IA\n2. Dúvida resolvida\n3. Falar com atendente\n0. Voltar às categorias\n\nEscolha uma opção (1, 2, 3 ou 0)",
+    "offeringTransfer": "Quer ser transferido para falar com um especialista?\n\n1. Sim, quero falar com atendente\n2. Reformular pergunta\n0. Voltar às categorias\n\nDigite o número da opção",
+    "awaitingDescription": "Estamos redirecionando para um de nossos atendentes.\n\nPara que possamos atendê-lo melhor, por favor descreva em poucas palavras o motivo do seu contato:",
+    "transferConfirmed": "✅ Seu pedido foi encaminhado para nossa equipe de atendimento!\n\nVocê receberá uma mensagem do número:\n{attendantNumber}\n\nEste é o número do nosso atendente que cuidará do seu caso.\n\nAguarde o contato em breve!\n\nSe preferir voltar ao menu automático, digite MENU",
+    "reformulateQuestion": "Sem problemas!\n\nReformule sua pergunta e eu tento responder:",
+    "aiModeActivated": "🤖 Modo IA ativado!\n\nFaça sua pergunta e a IA irá responder:\n\nDigite sua pergunta livremente\n\n━━━━━━━━━━━━━━━━━━━━\n\nOu digite:\n0 para voltar às categorias\nMENU para o menu principal\nSAIR para encerrar o atendimento",
+    "invalidOption": "Não entendi. Por favor, escolha uma das opções disponíveis numeradas acima.",
+    "thanksForContact": "Que bom que conseguimos ajudar!\n\nDigite outro número para ver outra pergunta\nDigite 11 para perguntar ao Xico\nDigite 0 para voltar às categorias\nDigite MENU para o início",
+    "sessionTimeout": "⏰ Seu atendimento foi encerrado automaticamente por inatividade.\n\nFicamos sem mensagens suas por mais de 5 minutos.\n\n━━━━━━━━━━━━━━━━━━━━\n\nPara iniciar um novo atendimento, é só enviar uma mensagem!"
+  },
+  "flowStates": {
+    "welcome": {
+      "description": "Estado inicial - aguardando nome do usuário",
+      "expectedInput": "Texto livre (nome)",
+      "nextState": "main"
+    },
+    "main": {
+      "description": "Seleção de perfil (Cliente, Entregador, Lojista)",
+      "expectedInput": "Número 1-3 ou nome do perfil",
+      "nextState": "categories",
+      "validOptions": ["1", "2", "3", "cliente", "entregador", "lojista"]
+    },
+    "categories": {
+      "description": "Menu de categorias do perfil selecionado",
+      "expectedInput": "Número 1-4 ou nome da categoria ou x",
+      "nextState": "questions ou awaiting_ai_question (se escolher x)",
+      "validOptions": ["1", "2", "3", "4", "x"],
+      "specialOption": "x = Pergunta livre com IA"
+    },
+    "questions": {
+      "description": "Lista de perguntas da categoria selecionada",
+      "expectedInput": "Número da pergunta, x (IA), ou 0 (voltar)",
+      "nextState": "feedback (após resposta FAQ) ou awaiting_ai_question (se x)",
+      "validOptions": ["número da pergunta", "x", "0"]
+    },
+    "feedback": {
+      "description": "Feedback após resposta FAQ",
+      "expectedInput": "1 (resolvido) ou 2 (atendente)",
+      "nextState": "questions (se 1) ou aguardando_descricao (se 2)",
+      "validOptions": ["1", "2"],
+      "note": "NÃO aceita texto livre - apenas opções numéricas"
+    },
+    "awaiting_ai_question": {
+      "description": "Aguardando pergunta livre para IA",
+      "expectedInput": "Pergunta em texto livre, 0 (categorias) ou MENU",
+      "nextState": "feedback_ia (após resposta)"
+    },
+    "feedback_ia": {
+      "description": "Feedback após resposta da IA",
+      "expectedInput": "1 (outra IA), 2 (resolvido), 3 (atendente) ou 0 (categorias)",
+      "nextState": "varia conforme opção",
+      "validOptions": ["1", "2", "3", "0"],
+      "note": "NÃO aceita texto livre - apenas opções numéricas"
+    },
+    "offering_transfer": {
+      "description": "Oferecendo transferência para atendente",
+      "expectedInput": "1 (atendente), 2 (reformular) ou 0 (categorias)",
+      "nextState": "aguardando_descricao (se 1) ou reformulating_question (se 2)",
+      "validOptions": ["1", "2", "0"],
+      "note": "NÃO aceita texto livre - apenas opções numéricas"
+    },
+    "aguardando_descricao": {
+      "description": "Aguardando descrição do problema para criar ticket",
+      "expectedInput": "Texto livre descrevendo o problema",
+      "nextState": "Transferência para atendente humano (fim do fluxo automático)"
+    },
+    "reformulating_question": {
+      "description": "Aguardando pergunta reformulada",
+      "expectedInput": "Pergunta reformulada em texto livre",
+      "nextState": "feedback_ia (se IA responder) ou offering_transfer (se falhar)"
+    }
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "chatbot-xicoleva",
+  "version": "2.0.0",
+  "description": "Fala, Xico! - ChatBot com arquitetura SOLID",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "dev:ui": "nodemon index.js --watch public --watch src --ext js,html,css",
+    "start:legacy": "node legacy/index.js",
+    "test": "jest",
+    "test:unit": "jest tests/unit",
+    "test:integration": "jest tests/integration",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
+    "validate": "node validate-refactored.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.2.1",
+    "openai": "^4.52.0",
+    "twilio": "^5.11.2"
+  },
+  "devDependencies": {
+    "dotenv": "^17.2.3",
+    "jest": "^29.7.0",
+    "ngrok": "^5.0.0-beta.2",
+    "nodemon": "^3.1.11",
+    "supertest": "^7.2.2"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "coverageDirectory": "coverage",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/**/*.test.js"
+    ],
+    "testMatch": [
+      "**/tests/**/*.test.js"
+    ]
+  }
+}

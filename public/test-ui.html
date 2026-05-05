@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Interface de Testes - ChatBot XicoLeva</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            opacity: 0.9;
+            font-size: 1.1rem;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+            max-height: calc(100vh - 200px);
+            min-height: 500px;
+        }
+
+        .chat-section {
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            max-height: calc(100vh - 200px);
+        }
+
+        .info-section {
+            display: flex;
+            flex-direction: column;
+            background: #f8f9fa;
+            max-height: calc(100vh - 200px);
+            overflow-y: auto;
+        }
+
+        .section-header {
+            padding: 20px;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+            background: #fafafa;
+        }
+
+        .message {
+            margin-bottom: 15px;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.sent {
+            text-align: right;
+        }
+
+        .message-bubble {
+            display: inline-block;
+            max-width: 70%;
+            padding: 12px 18px;
+            border-radius: 18px;
+            word-wrap: break-word;
+            white-space: pre-wrap;
+        }
+
+        .message.sent .message-bubble {
+            background: #667eea;
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .message.received .message-bubble {
+            background: white;
+            color: #333;
+            border: 1px solid #e0e0e0;
+            border-bottom-left-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: #999;
+            margin-top: 5px;
+        }
+
+        .input-area {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e0e0e0;
+        }
+
+        .phone-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .phone-selector input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .phone-selector button {
+            padding: 12px 20px;
+            background: #764ba2;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .phone-selector button:hover {
+            background: #5a3a7d;
+            transform: translateY(-2px);
+        }
+
+        .message-input-area {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-input-area textarea {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            resize: none;
+            min-height: 50px;
+        }
+
+        .message-input-area button {
+            padding: 12px 30px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .message-input-area button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+
+        .message-input-area button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quick-actions {
+            padding: 20px;
+            border-bottom: 1px solid #e0e0e0;
+            flex-shrink: 0;
+        }
+
+        .quick-actions h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 1rem;
+        }
+
+        .quick-buttons {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        .quick-btn {
+            padding: 10px 15px;
+            background: white;
+            border: 2px solid #667eea;
+            color: #667eea;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .quick-btn:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .session-info {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .info-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .info-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .info-card p {
+            color: #666;
+            line-height: 1.6;
+            margin: 5px 0;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .status-online {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .status-offline {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .loading {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+968px) {
+            .main-content {
+                grid-template-columns: 1fr;
+                max-height: none;
+            }
+
+            .chat-section {
+                border-right: none;
+                border-bottom: 1px solid #e0e0e0;
+                min-height: 500px;
+                max-height: 500px;
+            }
+
+            .info-section {
+                max-height: 600px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .quick-buttons {
+                grid-template-columns: 1fr
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🧪 Interface de Testes</h1>
+            <p>ChatBot XicoLeva - Teste sem WhatsApp!</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Seção do Chat -->
+            <div class="chat-section">
+                <div class="section-header">💬 Conversa</div>
+                
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message received">
+                        <div class="message-bubble">
+                            👋 Bem-vindo à interface de testes!<br><br>
+                            Digite um número de telefone de teste (ex: whatsapp:+5511999999999) e comece a conversar.
+                        </div>
+                        <div class="message-time">Agora</div>
+                    </div>
+                </div>
+
+                <div class="input-area">
+                    <div class="phone-selector">
+                        <input 
+                            type="text" 
+                            id="phoneNumber" 
+                            placeholder="whatsapp:+5511999999999" 
+                            value="whatsapp:+5511999999999"
+                        />
+                        <button onclick="resetSession()">🔄 Resetar</button>
+                    </div>
+                    <div class="message-input-area">
+                        <textarea 
+                            id="messageInput" 
+                            placeholder="Digite sua mensagem..."
+                            onkeypress="handleKeyPress(event)"
+                        ></textarea>
+                        <button onclick="sendMessage()" id="sendBtn">Enviar</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Seção de Informações -->
+            <div class="info-section">
+                <div class="section-header">⚡ Ações Rápidas</div>
+                
+                <div class="quick-actions">
+                    <div class="quick-buttons">
+                        <button class="quick-btn" onclick="sendQuickMessage('Oi')">👋 Oi</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('1')">1️⃣ Cliente</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('2')">2️⃣ Entregador</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('3')">3️⃣ Lojista</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('voltar')">⬅️ Voltar</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('ajuda')">❓ Ajuda</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('falar com atendente')">👤 Atendente</button>
+                        <button class="quick-btn" onclick="sendQuickMessage('Como rastrear meu pedido?')">📦 Rastreio</button>
+                    </div>
+                </div>
+
+                <div class="section-header">📊 Informações</div>
+                
+                <div class="session-info">
+                    <div class="info-card">
+                        <h4>Status do Servidor</h4>
+                        <span class="status-badge status-online">✅ Online</span>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Número de Teste</h4>
+                        <p id="currentPhone">whatsapp:+5511999999999</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>Total de Mensagens</h4>
+                        <p id="messageCount">0 mensagens enviadas</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>💡 Dicas</h4>
+                        <p>• Use os botões rápidos para testar fluxos</p>
+                        <p>• Clique em "Resetar" para iniciar nova conversa</p>
+                        <p>• Mensagens com mais de 500 caracteres serão rejeitadas</p>
+                        <p>• Teste o rate limiting enviando muitas mensagens</p>
+                    </div>
+
+                    <div class="info-card">
+                        <h4>🔧 Tecnologias</h4>
+                        <p>• Node.js + Express</p>
+                        <p>• OpenAI ChatGPT</p>
+                        <p>• Twilio (simulado)</p>
+                        <p>• Arquitetura SOLID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let messageCount = 0;
+
+        function addMessage(text, type) {
+            const messagesDiv = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${type}`;
+            
+            const now = new Date();
+            const timeStr = now.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            
+            messageDiv.innerHTML = `
+                <div class="message-bubble">${escapeHtml(text)}</div>
+                <div class="message-time">${timeStr}</div>
+            `;
+            
+            messagesDiv.appendChild(messageDiv);
+            messagesDiv.scrollTop = messagesDiv.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            let html = div.innerHTML;
+            
+            // Processar Markdown básico (como WhatsApp)
+            // Negrito: *texto* ou **texto**
+            html = html.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+            html = html.replace(/(?<!\*)\*(?!\*)(.+?)\*(?!\*)/g, '<strong>$1</strong>');
+            
+            // Itálico: _texto_
+            html = html.replace(/_(.+?)_/g, '<em>$1</em>');
+            
+            // Tachado: ~texto~
+            html = html.replace(/~(.+?)~/g, '<del>$1</del>');
+            
+            // Monospace: ```texto```
+            html = html.replace(/```(.+?)```/g, '<code style="background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-family: monospace;">$1</code>');
+            
+            // Quebras de linha
+            html = html.replace(/\n/g, '<br>');
+            
+            return html;
+        }
+
+        async function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const phoneInput = document.getElementById('phoneNumber');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            const message = input.value.trim();
+            const phone = phoneInput.value.trim();
+            
+            if (!message || !phone) {
+                alert('Por favor, preencha o número e a mensagem');
+                return;
+            }
+
+            // Adiciona mensagem enviada
+            addMessage(message, 'sent');
+            messageCount++;
+            updateMessageCount();
+            
+            // Limpa input
+            input.value = '';
+            sendBtn.disabled = true;
+            sendBtn.textContent = 'Enviando...';
+
+            try {
+                console.log('📤 Enviando mensagem:', { from: phone, message });
+                
+                const response = await fetch('/api/test-message', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        from: phone,
+                        message: message
+                    })
+                });
+
+                console.log('📥 Resposta HTTP:', response.status, response.statusText);
+                
+                const data = await response.json();
+                console.log('📦 Dados recebidos:', data);
+
+                if (data.success && data.response && data.response.text) {
+                    // Adiciona resposta do bot
+                    setTimeout(() => {
+                        addMessage(data.response.text, 'received');
+                    }, 500);
+                } else if (data.error) {
+                    addMessage(`❌ Erro: ${data.error}`, 'received');
+                } else {
+                    console.error('❌ Resposta inesperada:', data);
+                    addMessage('❌ Erro: Resposta inesperada do servidor', 'received');
+                }
+            } catch (error) {
+                console.error('❌ Erro ao enviar mensagem:', error);
+                addMessage(`❌ Erro de conexão: ${error.message}`, 'received');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = 'Enviar';
+                input.focus();
+            }
+        }
+
+        async function resetSession() {
+            const phoneInput = document.getElementById('phoneNumber');
+            const phone = phoneInput.value.trim();
+            
+            if (!phone) {
+                alert('Por favor, preencha o número');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/test-reset-session', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        from: phone
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Limpa chat
+                    const messagesDiv = document.getElementById('chatMessages');
+                    messagesDiv.innerHTML = '';
+                    addMessage('🔄 Sessão resetada! Conversa iniciada novamente.', 'received');
+                    messageCount = 0;
+                    updateMessageCount();
+                } else {
+                    alert(`Erro: ${data.error}`);
+                }
+            } catch (error) {
+                alert(`Erro de conexão: ${error.message}`);
+            }
+        }
+
+        function sendQuickMessage(text) {
+            document.getElementById('messageInput').value = text;
+            sendMessage();
+        }
+
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && !event.shiftKey) {
+                event.preventDefault();
+                sendMessage();
+            }
+        }
+
+        function updateMessageCount() {
+            document.getElementById('messageCount').textContent = `${messageCount} mensagens enviadas`;
+        }
+
+        function updateCurrentPhone() {
+            const phone = document.getElementById('phoneNumber').value;
+            document.getElementById('currentPhone').textContent = phone;
+        }
+
+        // Atualiza número quando alterado
+        document.getElementById('phoneNumber').addEventListener('input', updateCurrentPhone);
+
+        // Auto-focus no input
+        document.getElementById('messageInput').focus();
+
+        // Hot reload - verifica se o servidor está ativo
+        let reconnectAttempts = 0;
+        const maxReconnectAttempts = 5;
+        
+        function checkServerStatus() {
+            fetch('/health')
+                .then(response => {
+                    if (response.ok) {
+                        if (reconnectAttempts > 0) {
+                            console.log('🔄 Servidor reconectado. Recarregando...');
+                            location.reload();
+                        }
+                        reconnectAttempts = 0;
+                    }
+                })
+                .catch(() => {
+                    reconnectAttempts++;
+                    if (reconnectAttempts <= maxReconnectAttempts) {
+                        console.log(`⏳ Aguardando servidor... (tentativa ${reconnectAttempts}/${maxReconnectAttempts})`);
+                    }
+                });
+        }
+
+        // Verifica a cada 1 segundo
+        setInterval(checkServerStatus, 1000);
+    </script>
+</body>
+</html>
